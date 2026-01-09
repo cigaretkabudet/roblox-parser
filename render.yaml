@@ -1,0 +1,16 @@
+# render.yaml
+services:
+  - type: web
+    name: roblox-parser
+    env: python
+    plan: free
+    region: frankfurt  # Ближайший к РФ
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        value: 8588547011:AAHTVBUGRsOW-8OYlU5Vo6CxOPhq3jUc4oV
+      - key: CHAT_ID  
+        value: 6095029094
+    healthCheckPath: /health
+    autoDeploy: true
